@@ -1,0 +1,275 @@
+{
+ "format": 1,
+ "kit": 1,
+ "id": "odd_word",
+ "version": "1.0.0",
+ "name": {"en": "Odd Word", "zh": "词语卧底"},
+ "blurb": {"en": "Everybody has the same word, except one. Nobody knows who.", "zh": "大家的词都一样，只有卧底不同，谁也不知道是谁。"},
+ "languages": ["en", "zh"],
+ "seats": {"min": 4, "max": 10, "usual": 5},
+ "credits": [
+  {"name": "LieGraph", "url": "https://github.com/leslieo2/LieGraph", "license": "MIT", "note": "How the odd ones win follows it. None of its code or prompts are used here."},
+  {
+   "name": "SpyGame",
+   "url": "https://github.com/Skytliang/SpyGame",
+   "license": "GPL-3.0",
+   "paper": "Liang et al., 2023, arXiv:2310.20499",
+   "note": "The random first speaker and the shuffled voting list follow findings of its paper. None of its code or prompts are used here."
+  },
+  {
+   "name": "Who is the Spy",
+   "url": "https://m.maigoo.com/citiao/239129.html",
+   "license": "Party game",
+   "note": "Plays like the popular party game. The word lists are our own and taken from no other app."
+  }
+ ],
+ "parts": {
+  "roles": {"civilian": "civilian", "odd": "odd"},
+  "by_seats": {
+   "4": {"deal": {"civilian": 3, "odd": 1}},
+   "5": {"deal": {"civilian": 4, "odd": 1}},
+   "6": {"deal": {"civilian": 5, "odd": 1}},
+   "7": {"deal": {"civilian": 5, "odd": 2}},
+   "8": {"deal": {"civilian": 6, "odd": 2}},
+   "9": {"deal": {"civilian": 7, "odd": 2}},
+   "10": {"deal": {"civilian": 8, "odd": 2}}
+  },
+  "words": {
+   "en": {
+    "pairs": [
+     {"id": "en-01", "words": [{"text": "pancake"}, {"text": "waffle"}]},
+     {"id": "en-02", "words": [{"text": "butter"}, {"text": "cheese", "also": ["cheesy"]}]},
+     {"id": "en-03", "words": [{"text": "honey"}, {"text": "jam"}]},
+     {"id": "en-04", "words": [{"text": "lemon", "also": ["lemony", "lemonade"]}, {"text": "orange"}]},
+     {"id": "en-05", "words": [{"text": "coffee"}, {"text": "tea"}]},
+     {"id": "en-06", "words": [{"text": "soup"}, {"text": "stew"}]},
+     {"id": "en-07", "words": [{"text": "muffin"}, {"text": "doughnut", "also": ["donut", "donuts"]}]},
+     {"id": "en-08", "words": [{"text": "ketchup", "also": ["catsup"]}, {"text": "mustard"}]},
+     {"id": "en-09", "words": [{"text": "watermelon"}, {"text": "coconut"}]},
+     {"id": "en-10", "words": [{"text": "popcorn"}, {"text": "pretzel"}]},
+     {"id": "en-11", "words": [{"text": "pillow", "also": ["pillowcase"]}, {"text": "cushion"}]},
+     {"id": "en-12", "words": [{"text": "umbrella"}, {"text": "raincoat"}]},
+     {"id": "en-13", "words": [{"text": "candle", "also": ["candlelight"]}, {"text": "lantern"}]},
+     {"id": "en-14", "words": [{"text": "mirror"}, {"text": "window"}]},
+     {"id": "en-15", "words": [{"text": "backpack", "also": ["rucksack"]}, {"text": "suitcase"}]},
+     {"id": "en-16", "words": [{"text": "fork"}, {"text": "spoon"}]},
+     {"id": "en-17", "words": [{"text": "broom"}, {"text": "mop"}]},
+     {"id": "en-18", "words": [{"text": "blanket"}, {"text": "towel"}]},
+     {"id": "en-19", "words": [{"text": "clock"}, {"text": "calendar"}]},
+     {"id": "en-20", "words": [{"text": "pencil"}, {"text": "crayon"}]},
+     {"id": "en-21", "words": [{"text": "guitar", "also": ["guitarist"]}, {"text": "violin", "also": ["violinist"]}]},
+     {"id": "en-22", "words": [{"text": "ladder"}, {"text": "staircase", "also": ["stairs", "stair", "stairway"]}]},
+     {"id": "en-23", "words": [{"text": "library", "also": ["librarian"]}, {"text": "bookstore", "also": ["bookshop"]}]},
+     {"id": "en-24", "words": [{"text": "hospital"}, {"text": "pharmacy", "also": ["pharmacist", "drugstore"]}]},
+     {"id": "en-25", "words": [{"text": "museum"}, {"text": "zoo"}]},
+     {"id": "en-26", "words": [{"text": "hotel"}, {"text": "campsite", "also": ["campground"]}]},
+     {"id": "en-27", "words": [{"text": "airport"}, {"text": "train station", "also": ["railway station"]}]},
+     {"id": "en-28", "words": [{"text": "beach", "also": ["seaside"]}, {"text": "desert"}]},
+     {"id": "en-29", "words": [{"text": "lake"}, {"text": "pond"}]},
+     {"id": "en-30", "words": [{"text": "butterfly"}, {"text": "dragonfly"}]},
+     {"id": "en-31", "words": [{"text": "wolf", "also": ["wolves"]}, {"text": "fox"}]},
+     {"id": "en-32", "words": [{"text": "dolphin"}, {"text": "shark"}]},
+     {"id": "en-33", "words": [{"text": "squirrel"}, {"text": "rabbit", "also": ["bunny"]}]},
+     {"id": "en-34", "words": [{"text": "rainbow"}, {"text": "sunset"}]},
+     {"id": "en-35", "words": [{"text": "snow", "also": ["snowy", "snowflake", "snowfall", "snowman"]}, {"text": "frost", "also": ["frosty"]}]},
+     {"id": "en-36", "words": [{"text": "swimming", "also": ["swim", "swims", "swimmer", "swam"]}, {"text": "surfing", "also": ["surf", "surfs", "surfer", "surfboard"]}]},
+     {"id": "en-37", "words": [{"text": "chef"}, {"text": "waiter", "also": ["waitress"]}]},
+     {"id": "en-38", "words": [{"text": "teacher", "also": ["teach", "teaches", "taught", "teaching"]}, {"text": "coach"}]},
+     {"id": "en-39", "words": [{"text": "chess"}, {"text": "checkers", "also": ["draughts"]}]},
+     {"id": "en-40", "words": [{"text": "birthday"}, {"text": "wedding"}]}
+    ]
+   },
+   "zh": {
+    "ignore_chars": ["子"],
+    "pairs": [
+     {"id": "zh-01", "words": [{"text": "饺子", "also": ["jiaozi", "dumpling", "dumplings", "水饺"]}, {"text": "馄饨", "also": ["huntun", "wonton", "wontons", "云吞", "抄手"]}]},
+     {"id": "zh-02", "words": [{"text": "豆浆", "also": ["doujiang", "soy milk", "soymilk"]}, {"text": "牛奶", "also": ["niunai", "milk"]}]},
+     {"id": "zh-03", "words": [{"text": "西瓜", "also": ["xigua", "watermelon"]}, {"text": "椰子", "also": ["yezi", "coconut"]}]},
+     {"id": "zh-04", "words": [{"text": "咖啡", "also": ["kafei", "coffee"]}, {"text": "红茶", "also": ["hongcha", "black tea", "tea"]}]},
+     {"id": "zh-05", "words": [{"text": "粽子", "also": ["zongzi", "rice dumpling"]}, {"text": "汤圆", "also": ["tangyuan", "元宵", "yuanxiao"]}]},
+     {"id": "zh-06", "words": [{"text": "包子", "also": ["baozi", "steamed bun"]}, {"text": "馒头", "also": ["mantou", "steamed bread"]}]},
+     {"id": "zh-07", "words": [{"text": "蜂蜜", "also": ["fengmi", "honey"]}, {"text": "果酱", "also": ["guojiang", "jam"]}]},
+     {"id": "zh-08", "words": [{"text": "薯条", "also": ["shutiao", "french fries", "fries"]}, {"text": "爆米花", "also": ["baomihua", "popcorn"]}]},
+     {"id": "zh-09", "words": [{"text": "橙子", "also": ["chengzi", "orange"]}, {"text": "柠檬", "also": ["ningmeng", "lemon"]}]},
+     {"id": "zh-10", "words": [{"text": "醋", "also": ["cu", "vinegar"]}, {"text": "酱油", "also": ["jiangyou", "soy sauce"]}]},
+     {"id": "zh-11", "words": [{"text": "雨伞", "also": ["yusan", "umbrella"]}, {"text": "斗篷", "also": ["doupeng", "cloak", "cape"]}]},
+     {"id": "zh-12", "words": [{"text": "枕头", "also": ["zhentou", "pillow"]}, {"text": "靠垫", "also": ["kaodian", "cushion", "抱枕"]}]},
+     {"id": "zh-13", "words": [{"text": "镜子", "also": ["jingzi", "mirror"]}, {"text": "玻璃", "also": ["boli", "glass"]}]},
+     {"id": "zh-14", "words": [{"text": "毛笔", "also": ["maobi", "writing brush"]}, {"text": "画刷", "also": ["huashua", "paintbrush", "paint brush"]}]},
+     {"id": "zh-15", "words": [{"text": "筷子", "also": ["kuaizi", "chopsticks", "chopstick"]}, {"text": "叉勺", "also": ["chashao", "spork"]}]},
+     {"id": "zh-16", "words": [{"text": "手表", "also": ["shoubiao", "watch", "wristwatch", "腕表"]}, {"text": "闹钟", "also": ["naozhong", "alarm clock"]}]},
+     {"id": "zh-17", "words": [{"text": "口罩", "also": ["kouzhao", "face mask", "mask"]}, {"text": "围巾", "also": ["weijin", "scarf"]}]},
+     {"id": "zh-18", "words": [{"text": "蜡烛", "also": ["lazhu", "candle"]}, {"text": "台灯", "also": ["taideng", "desk lamp", "lamp"]}]},
+     {"id": "zh-19", "words": [{"text": "钥匙", "also": ["yaoshi", "key"]}, {"text": "密码", "also": ["mima", "password", "口令"]}]},
+     {"id": "zh-20", "words": [{"text": "背包", "also": ["beibao", "backpack", "书包"]}, {"text": "行李箱", "also": ["xinglixiang", "suitcase", "拉杆箱"]}]},
+     {"id": "zh-21", "words": [{"text": "图书馆", "also": ["tushuguan", "library"]}, {"text": "自习室", "also": ["zixishi", "study room"]}]},
+     {"id": "zh-22", "words": [{"text": "医院", "also": ["yiyuan", "hospital"]}, {"text": "药房", "also": ["yaofang", "pharmacy", "药店"]}]},
+     {"id": "zh-23", "words": [{"text": "电影院", "also": ["dianyingyuan", "cinema", "movie theater", "影院"]}, {"text": "剧场", "also": ["juchang", "theater", "theatre"]}]},
+     {"id": "zh-24", "words": [{"text": "公园", "also": ["gongyuan", "park"]}, {"text": "广场", "also": ["guangchang", "square", "plaza"]}]},
+     {"id": "zh-25", "words": [{"text": "地铁", "also": ["ditie", "subway", "metro", "捷运"]}, {"text": "公交车", "also": ["gongjiaoche", "bus", "巴士"]}]},
+     {"id": "zh-26", "words": [{"text": "酒店", "also": ["jiudian", "hotel", "宾馆", "旅馆"]}, {"text": "民宿", "also": ["minsu", "homestay", "guesthouse"]}]},
+     {"id": "zh-27", "words": [{"text": "操场", "also": ["caochang", "sports field"]}, {"text": "健身房", "also": ["jianshenfang", "gym"]}]},
+     {"id": "zh-28", "words": [{"text": "机场", "also": ["jichang", "airport"]}, {"text": "火车站", "also": ["huochezhan", "train station", "railway station"]}]},
+     {"id": "zh-29", "words": [{"text": "彩虹", "also": ["caihong", "rainbow"]}, {"text": "极光", "also": ["jiguang", "aurora", "northern lights"]}]},
+     {"id": "zh-30", "words": [{"text": "湖泊", "also": ["hupo", "lake"]}, {"text": "池塘", "also": ["chitang", "pond"]}]},
+     {"id": "zh-31", "words": [{"text": "蝴蝶", "also": ["hudie", "butterfly"]}, {"text": "蜻蜓", "also": ["qingting", "dragonfly"]}]},
+     {"id": "zh-32", "words": [{"text": "狐狸", "also": ["huli", "fox"]}, {"text": "狼", "also": ["lang", "wolf"]}]},
+     {"id": "zh-33", "words": [{"text": "海豚", "also": ["haitun", "dolphin"]}, {"text": "鲨鱼", "also": ["shayu", "shark"]}]},
+     {"id": "zh-34", "words": [{"text": "露水", "also": ["lushui", "dew"]}, {"text": "霜", "also": ["shuang", "frost"]}]},
+     {"id": "zh-35", "words": [{"text": "松鼠", "also": ["songshu", "squirrel"]}, {"text": "刺猬", "also": ["ciwei", "hedgehog"]}]},
+     {"id": "zh-36", "words": [{"text": "游泳", "also": ["youyong", "swimming", "swim"]}, {"text": "潜水", "also": ["qianshui", "diving", "dive"]}]},
+     {"id": "zh-37", "words": [{"text": "露营", "also": ["luying", "camping"]}, {"text": "野餐", "also": ["yecan", "picnic"]}]},
+     {"id": "zh-38", "words": [{"text": "厨师", "also": ["chushi", "chef", "cook", "大厨"]}, {"text": "服务员", "also": ["fuwuyuan", "waiter", "waitress"]}]},
+     {"id": "zh-39", "words": [{"text": "老师", "also": ["laoshi", "teacher"]}, {"text": "教练", "also": ["jiaolian", "coach"]}]},
+     {"id": "zh-40", "words": [{"text": "散步", "also": ["sanbu", "walk", "stroll"]}, {"text": "慢跑", "also": ["manpao", "jogging", "jog"]}]}
+    ]
+   }
+  }
+ },
+ "options": {
+  "discuss": {"type": "flag", "default": false},
+  "random_order": {"type": "flag", "default": false},
+  "end_at_three": {"type": "flag", "default": false},
+  "any_char": {"type": "flag", "default": true},
+  "tell_odd": {"type": "flag", "default": false}
+ },
+ "state": {"vars": {"round": 1}, "refs": ["starter", "out"], "sets": ["tied"]},
+ "board": [{"key": "round", "value": "$var.round"}, {"key": "alive", "value": "$alive"}],
+ "show": [{"as": "counter", "of": "round"}],
+ "limits": {"acts": 400},
+ "flow": {
+  "start": "deal",
+  "steps": {
+   "deal": {
+    "block": "deal.roles",
+    "table": "deal",
+    "announce": "sides",
+    "hide_own": ["not", "$opt.tell_odd"],
+    "know": [],
+    "do": [{"draw": "starter", "from": "all"}],
+    "next": [{"to": "words"}]
+   },
+   "words": {"block": "deal.words", "list": "words", "odd": "odd", "next": [{"to": "describe"}]},
+   "describe": {
+    "block": "speak",
+    "who": "alive",
+    "start": "starter",
+    "first": true,
+    "order": ["if", "$opt.random_order", "random", "seat"],
+    "max": 120,
+    "guard": {"own_word": true, "any_char": "$opt.any_char", "repeat": true},
+    "task": "describe",
+    "next": [{"if": "$opt.discuss", "to": "discuss"}, {"to": "vote"}]
+   },
+   "discuss": {
+    "block": "speak",
+    "who": "alive",
+    "start": "starter",
+    "first": true,
+    "max": 200,
+    "guard": {"own_word": true, "any_char": "$opt.any_char"},
+    "task": "discuss",
+    "next": [{"to": "vote"}]
+   },
+   "vote": {
+    "block": "vote",
+    "who": "alive",
+    "over": "alive",
+    "abstain": false,
+    "show": "names",
+    "shuffle": true,
+    "into": "out",
+    "tie_into": "tied",
+    "task": "vote",
+    "default": "random",
+    "note": 300,
+    "next": [{"if": ["ne", "$ref.out", null], "to": "exile"}, {"if": ["ge", "$size.tied", "$alive"], "to": "judge"}, {"to": "plead"}]
+   },
+   "plead": {
+    "block": "speak",
+    "who": {"in": "tied"},
+    "start": "starter",
+    "first": true,
+    "max": 120,
+    "guard": {"own_word": true, "any_char": "$opt.any_char", "repeat": true},
+    "task": "plead",
+    "next": [{"to": "revote"}]
+   },
+   "revote": {
+    "block": "vote",
+    "who": {"from": "alive", "not_in": "tied"},
+    "over": {"in": "tied"},
+    "abstain": false,
+    "show": "names",
+    "shuffle": true,
+    "into": "out",
+    "tie_into": "tied",
+    "task": "vote",
+    "default": "random",
+    "note": 300,
+    "next": [{"if": ["ne", "$ref.out", null], "to": "exile"}, {"to": "judge"}]
+   },
+   "exile": {"block": "reveal", "what": "role", "of": {"is": "out"}, "do": [{"out": {"is": "out"}}], "next": [{"to": "judge"}]},
+   "judge": {
+    "block": "check",
+    "reveals": true,
+    "next": [
+     {"if": ["eq", ["count", {"from": "alive", "side": ["odd"]}], 0], "to": "civilians_win"},
+     {"if": ["ge", ["count", {"from": "alive", "side": ["odd"]}], ["count", {"from": "alive", "side": ["civilian"]}]], "to": "odd_wins"},
+     {"if": ["and", "$opt.end_at_three", ["le", "$alive", 3], ["eq", ["count", {"side": ["odd"]}], 1]], "to": "odd_wins"},
+     {"if": ["gt", "$var.round", "$n"], "to": "odd_wins"},
+     {"to": "again"}
+    ]
+   },
+   "again": {"block": "check", "do": [{"add": ["var.round", 1]}, {"pass": "starter"}, {"chapter": true}], "next": [{"to": "describe"}]},
+   "civilians_win": {"block": "check", "do": [{"win": {"side": ["civilian"]}, "why": "found"}], "next": [{"to": "@end"}]},
+   "odd_wins": {"block": "check", "do": [{"win": {"side": ["odd"]}, "why": "hidden"}], "next": [{"to": "@end"}]}
+  }
+ },
+ "texts": {
+  "en": {
+   "how": "Everybody gets a word. Most have the same one; the odd one has a word close to it. Nobody is told which they have.\n\nIn turn, describe your word in one sentence without saying it. Say enough for those with your word to know you, but not so much that the odd one can copy you.\n\nThen all vote. The player with the most votes is out, and you learn whether it was the odd one. On a tie the tied players describe again and the others vote once more.\n\nThe civilians win when no odd one is left. The odd ones win when they are as many as the civilians, or when the last round is over.\n\n4 to 6 players: one odd one. 7 to 10: two.",
+   "rules": "This is Odd Word, a word game.\nEvery player has a secret word. Most players, the civilians, all have the same word. The odd ones have another word, close to it. The message says how many there are of each. The two words are not shown before the game is over.\nIf the option tell_odd is true, you are told whether you are a civilian or an odd one. Otherwise nobody is: your word may be the common one or the odd one. Do not take it for granted that you are a civilian. Listen to the descriptions first and see whether they fit your word.\nEach round the players still in describe their word in turn, one sentence each. If the option discuss is true, each then speaks once more about whom he suspects. After that all vote at once. You cannot vote for yourself and cannot abstain. Everybody sees who voted for whom.\nThe player with the most votes is out, and it is announced whether he was a civilian or an odd one, but not his word. On a tie the tied players describe their word once more and the others vote among them. If that is a tie too, or if all players were tied, nobody is out.\nThe civilians win when no odd one is left. The odd ones win when they are at least as many as the civilians still in, or when the last round is over; there is one round more than there were players. If the option end_at_three is true and there is one odd one, he also wins when only three players are left.\nWhat you may not say: your own word, a form or translation of it, or its letters one by one; if the option any_char is true, also no single word of a phrase. Do not announce a word as yours, do not ask others for theirs, and do not repeat a description somebody has given.\nHow to play well: a description must be true of your word. Name one feature that players with the same word will recognise. If it is too vague, you look like the odd one; if it is too exact, you give the word away to the odd one. If several descriptions do not fit your word, you are probably the odd one: then say things that are true of both words, and vote with the others.\nJudge the players by their descriptions and votes, not by their names or by the order in which they are listed.",
+   "tasks": {
+    "describe": "Your word is \"{word}\". Describe it in one short sentence that is true of it, at most {max} characters. Do not say the word, and say something nobody has said yet.",
+    "discuss": "The descriptions are over. In at most {max} characters: whose description does not fit, and why? Answer what others said about you. Do not say your word (\"{word}\") and do not ask for anybody's.",
+    "vote": "Voted out last time: {ref.out}. That vote is over, and nobody who is out can be chosen again. Now vote for one of the names in offer.options, the players still in besides you. choice: the one of them whose description fits your word least. That is also the right vote if you may be the odd one yourself. Take your first idea and stay with it: one sentence of reasons is enough.\nnote: rewrite your private notes for the coming rounds: how sure you are, from 0 to 100, that your word is the common one, and for each name in offer.options, how much you suspect him and why.",
+    "plead": "You are tied for the most votes. Your word is \"{word}\". Describe it once more, at most {max} characters, with a feature nobody has named yet. Do not say the word."
+   },
+   "facts": {"word": "Your word: {word}."},
+   "labels": {
+    "roles": {"civilian": "Civilian", "odd": "Odd one"},
+    "sides": {"civilian": "Civilians", "odd": "Odd ones"},
+    "options": {
+     "discuss": "Talk before the vote",
+     "random_order": "New speaking order each round",
+     "end_at_three": "Odd one wins at three",
+     "any_char": "No part of the word",
+     "tell_odd": "Odd one knows"
+    },
+    "steps": {"describe": "Describe", "discuss": "Talk", "vote": "Vote", "plead": "Tie", "revote": "Second vote", "exile": "Out"},
+    "why": {"found": "Every odd one was found", "hidden": "The odd ones were not found"},
+    "board": {"round": "Round", "alive": "Players left"}
+   }
+  },
+  "zh": {
+   "how": "每人拿到一个词。多数人的词相同，卧底的词相近。没有人知道自己拿的是哪一种。\n\n轮流用一句话描述自己的词，不能说出来。要让同词的人认出你，又不能让卧底学了去。\n\n然后投票。得票最多的人出局，并公布他是不是卧底。平票时，平票的人再描述一次，其他人重投。\n\n卧底全部出局，平民胜。卧底人数追平平民，或者到了最后一轮还没找出来，卧底胜。\n\n4 到 6 人有 1 名卧底，7 到 10 人有 2 名。",
+   "rules": "这是词语卧底。\n每位玩家有一个秘密的词。多数人是平民，拿到同一个词；卧底拿到另一个相近的词。各有几人，消息里会写。两个词在终局前都不公布。\n选项 tell_odd 为 true 时，会告诉你是平民还是卧底。否则谁也不知道：你的词可能是多数人的，也可能不是。不要默认自己是平民，先听别人的描述，看合不合你的词。\n每一轮，在场的人依次描述自己的词，每人一句。选项 discuss 为 true 时，每人再说一次怀疑谁。然后同时投票，不能投自己，不能弃权。谁投了谁，大家都看得到。\n得票最多的人出局，并公布他是平民还是卧底，但不公布他的词。平票时，平票的人各补一句描述，其他人在他们之中重投；再平，或者所有人都平票，本轮无人出局。\n卧底全部出局，平民胜。在场的卧底人数不少于在场的平民，或者最后一轮结束仍有卧底，卧底胜；轮数上限是开局人数加一。选项 end_at_three 为 true 且只有 1 名卧底时，剩下三人也算卧底胜。\n不能说的：自己的词、它的拼音或译名、逐字拆开的写法；选项 any_char 为 true 时，词里的任何一个字也不能说。不要宣布自己的词，不要问别人的词，不要重复别人说过的描述。\n怎样打得好：描述必须真的符合你的词。说一个同词的人听得懂的特征。太空，像卧底；太准，等于把词送给卧底。如果好几个人的描述都不合你的词，你多半就是卧底：这时说两个词都符合的特征，投票跟着大家走。\n按描述和投票判断，不要看名字，也不要看名单的次序。",
+   "tasks": {
+    "describe": "你的词是“{word}”。用一句真实的短句描述它，四十字以内，不能说出这个词，也不要说别人说过的。",
+    "discuss": "描述结束了。用八十字以内说说：谁的描述不对，为什么？别人怀疑你，就回应他。不能说出自己的词（“{word}”），也不要问别人的词。",
+    "vote": "上次投出去的人：{ref.out}。那次投票已经结束，出局的人不能再选。现在从 offer.options 里投一人，那是除你以外还在场的人。choice：其中描述最不合你的词的那位。就算你自己可能是卧底，这样投也没错。用第一个想法，不要反复比较，一句话的理由就够。\nnote：重写你的私人笔记，供后面几轮用：你有多大把握（0 到 100）自己的词是多数人的，以及对 offer.options 里每个人怀疑几分、为什么。",
+    "plead": "你被平票了。你的词是“{word}”。再描述一次，四十字以内，说一个还没人提过的特征，不能说出这个词。"
+   },
+   "facts": {"word": "你的词：{word}。"},
+   "labels": {
+    "roles": {"civilian": "平民", "odd": "卧底"},
+    "sides": {"civilian": "平民", "odd": "卧底"},
+    "options": {"discuss": "投票前讨论", "random_order": "每轮重排发言次序", "end_at_three": "剩三人时卧底胜", "any_char": "不能说词里的字", "tell_odd": "卧底知道自己是卧底"},
+    "steps": {"describe": "描述", "discuss": "讨论", "vote": "投票", "plead": "平票补充", "revote": "重投", "exile": "出局"},
+    "why": {"found": "卧底全部出局", "hidden": "卧底没有被找出来"},
+    "board": {"round": "轮次", "alive": "在场"}
+   }
+  }
+ }
+}

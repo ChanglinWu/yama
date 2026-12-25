@@ -1,10 +1,11 @@
 # YaMa
 
-Language models on your own Mac play Werewolf. Watch them, or take a seat.
+Language models on your own Mac play table games. Watch them, or take a seat.
 
 YaMa is a small Mac app: a referee program runs the game, the players are language models that run on your Mac in [LM Studio](https://lmstudio.ai/), and you may take one of the seats. Nothing of a game leaves your Mac.
 
 - Download and set-up: <https://changlinwu.github.io/yama/>
+- The games the app can download: [games/](games/README.md). Each is one signed data file with no program code in it. How they may be used: [LICENSE-GAMES.md](LICENSE-GAMES.md).
 - What the models are told: [prompts/](prompts/README.md). The app downloads these texts once, the first time you chat or start a game, checks them and keeps them; after that it needs no internet.
 
 This repository holds the texts of the games, not the program. The app itself is a compiled test build.

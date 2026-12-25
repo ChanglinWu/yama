@@ -1,0 +1,94 @@
+{
+ "format": 1,
+ "serial": 1,
+ "issued": "2026-12-25T11:26:39Z",
+ "games": [
+  {
+   "id": "werewolf",
+   "name": {
+    "en": "Werewolf",
+    "zh": "狼人"
+   },
+   "blurb": {
+    "en": "Find the wolves before they are as many as you.",
+    "zh": "在狼人和你们一样多之前找出他们。"
+   },
+   "seats": {
+    "min": 5,
+    "max": 8,
+    "usual": 5
+   },
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "versions": [
+    {
+     "version": "1.0.0",
+     "kit": 1,
+     "bytes": 3448,
+     "sha256": "1b714c31a76cf298eda96e1d7f6bb538661cb539416b87ad3a36d6fa946118a5",
+     "withdrawn": null
+    }
+   ]
+  },
+  {
+   "id": "color_eights",
+   "name": {
+    "en": "Color Eights",
+    "zh": "四色接龙"
+   },
+   "blurb": {
+    "en": "Match the color or the number. First to empty their hand wins.",
+    "zh": "跟颜色或点数出牌，先出完手牌的人赢。"
+   },
+   "seats": {
+    "min": 2,
+    "max": 7,
+    "usual": 5
+   },
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "versions": [
+    {
+     "version": "1.0.0",
+     "kit": 1,
+     "bytes": 10895,
+     "sha256": "65366d609f3d4a21aa37841fcba2cbfc3c29126b346dd2a9222dd4678d084e86",
+     "withdrawn": null
+    }
+   ]
+  },
+  {
+   "id": "odd_word",
+   "name": {
+    "en": "Odd Word",
+    "zh": "词语卧底"
+   },
+   "blurb": {
+    "en": "Everybody has the same word, except one. Nobody knows who.",
+    "zh": "大家的词都一样，只有卧底不同，谁也不知道是谁。"
+   },
+   "seats": {
+    "min": 4,
+    "max": 10,
+    "usual": 5
+   },
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "versions": [
+    {
+     "version": "1.0.0",
+     "kit": 1,
+     "bytes": 23440,
+     "sha256": "6d238679ca6422c42f9ff3a424937e88edda9bf8c00b97cb3dd92ba25c231c69",
+     "withdrawn": null
+    }
+   ]
+  }
+ ]
+}

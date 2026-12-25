@@ -1,0 +1,117 @@
+{
+ "format": 1,
+ "kit": 1,
+ "id": "color_eights",
+ "version": "1.0.0",
+ "name": {"en": "Color Eights", "zh": "四色接龙"},
+ "blurb": {"en": "Match the color or the number. First to empty their hand wins.", "zh": "跟颜色或点数出牌，先出完手牌的人赢。"},
+ "languages": ["en", "zh"],
+ "seats": {"min": 2, "max": 7, "usual": 5},
+ "credits": [
+  {
+   "name": "OpenSpiel, crazy_eights",
+   "url": "https://github.com/google-deepmind/open_spiel",
+   "license": "Apache-2.0",
+   "paper": "Lanctot et al., 2019, arXiv:1908.09453",
+   "note": "The number of decks, the draw limit and the special cards of the poker deck were checked against it. None of its code or prompts are used here."
+  },
+  {
+   "name": "UNO Arena",
+   "url": "https://github.com/JohnneyQin/UNO-Arena",
+   "license": "MIT",
+   "paper": "Qin et al., EMNLP 2024, arXiv:2406.16382",
+   "note": "Listing the playable cards, the length of the history and the handling of invalid moves follow it. None of its code or prompts are used here. UNO is a trademark of Mattel; this game is not affiliated with Mattel."
+  },
+  {
+   "name": "Crazy Eights",
+   "url": "https://www.pagat.com/eights/crazy8s.html",
+   "license": "Traditional game",
+   "note": "The family this game belongs to. The deck, its colors and the rule text are our own."
+  }
+ ],
+ "parts": {
+  "decks": {
+   "four": {
+    "suits": ["teal", "orange", "violet", "grey"],
+    "cards": [{"face": ["1", "2", "3", "4", "5", "6", "7", "8", "9"], "each": 2}, {"face": ["skip", "reverse", "draw2"], "each": 2}, {"face": ["wild"], "each": 4, "suitless": true}],
+    "points": {"skip": 20, "reverse": 20, "draw2": 20, "wild": 50},
+    "effects": {"skip": {"skip": 1}, "reverse": {"reverse": true}, "draw2": {"draw": 2, "skip": 1}, "wild": {"name_suit": true}}
+   },
+   "poker": {
+    "suits": ["spade", "heart", "club", "diamond"],
+    "packs": [{"seats": [2, 5], "n": 1}, {"seats": [6, 7], "n": 2}],
+    "cards": [{"face": ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"], "each": 1}],
+    "points": {"A": 1, "8": 50, "J": 10, "Q": 10, "K": 10},
+    "effects": {"Q": {"skip": 1}, "A": {"reverse": true}, "2": {"draw": 2, "skip": 1}, "8": {"name_suit": true}}
+   }
+  }
+ },
+ "options": {
+  "deck": {"type": "pick", "default": "four", "of": ["four", "poker"]},
+  "hand": {"type": "pick", "default": 7, "of": [5, 7]},
+  "must_play": {"type": "flag", "default": false},
+  "draw_until": {"type": "flag", "default": false}
+ },
+ "state": {"seat_vars": {"points": 0}, "refs": ["turn", "actor"]},
+ "board": [],
+ "show": [{"as": "pile"}],
+ "limits": {"acts": 1000},
+ "flow": {
+  "start": "deal",
+  "steps": {
+   "deal": {
+    "block": "deal.cards",
+    "deck": "$opt.deck",
+    "each": ["if", ["eq", "$opt.deck", "poker"], 5, "$opt.hand"],
+    "start": "plain",
+    "do": [{"draw": "turn", "from": "all"}],
+    "next": [{"to": "turn"}]
+   },
+   "turn": {
+    "block": "cards.turn",
+    "by": "turn",
+    "actor": "actor",
+    "match": ["suit", "face"],
+    "may_draw": ["not", "$opt.must_play"],
+    "draw_most": ["if", "$opt.draw_until", 5, 1],
+    "say": 100,
+    "task": "turn",
+    "next": [{"if": "$out.emptied", "to": "out"}, {"if": ["or", "$out.stuck", ["ge", "$out.turns", 120]], "to": "tally"}, {"to": "turn"}]
+   },
+   "out": {"block": "cards.points", "into": "points", "do": [{"win": {"is": "actor"}, "why": "empty", "rank": ["points", "low"]}], "next": [{"to": "@end"}]},
+   "tally": {"block": "cards.points", "into": "points", "do": [{"win": {"from": "all", "least": "points"}, "why": "cap", "rank": ["points", "low"]}], "next": [{"to": "@end"}]}
+  }
+ },
+ "texts": {
+  "en": {
+   "how": "Play a card that matches the top card in color or number, or draw one. If the card you drew fits, you may play it at once.\n\nSkip: the next player misses a turn. Reverse: the other way round (with two players it is a skip). Draw two: the next player takes two cards and misses a turn. Wild: play it any time and name the color.\n\nThe first player without cards wins, whatever the last card is. The others are ranked by the points left in their hands: numbers count as they are, special cards 20, wild 50. After 120 turns the fewest points win.\n\nPoker deck: five cards each. 8 is wild, Q skips, A reverses, 2 is draw two.",
+   "rules": "This is Color Eights, a card game of the Crazy Eights family. The referee deals the cards and keeps the rules.\nYou see your own hand; of the others you see only how many cards they hold. On your turn play one card or draw.\nA card can be played if it has the current color, or the same number or symbol as the top card, or if it is a wild card. The current color is the color of the top card, or the color that was named with a wild card.\nSpecial cards of the four-color deck: skip, the next player misses a turn; reverse, the direction of play turns round; draw2, the next player draws two cards and misses a turn; wild, can be played at any time, and you name the new color. With two players a reverse works like a skip.\nWith the poker deck the suit takes the place of the color: 8 is the wild card, Q is skip, A is reverse, 2 is draw two.\nIf you draw a card that fits, you may play that card at once or keep it; you cannot play another one. If the option must_play is true, you may draw only when no card fits. If draw_until is true and no card fits, you go on drawing until one does, at most five.\nWho has no card left wins at once. The others are ranked by the points left in their hands, fewest first: numbers count as they are, skip, reverse and draw2 20 each, wild 50. (Poker deck: 8 counts 50, J, Q and K 10, A 1.) If nobody has won after 120 turns, the fewest points win.\nHow to play well: get rid of cards early, expensive ones first when somebody is close to winning. Keep a wild card for the moment when nothing else fits. Name the color you hold most of. If the next player has one or two cards left, use skip, reverse or draw2 on him.\nEverybody hears your remarks. You may tease and bluff, but do not name a card you hold: the referee strikes such a remark out. Only your act counts, whatever the remark says.",
+   "tasks": {
+    "turn": "It is your turn.\noffer.hand is your hand; only the cards with ok true can be played now, the referee has checked them.\nTo play: act \"play\", card is the id of a card with ok true, and color is one of offer.colors if it is a wild card, else null.\nTo draw, if draw is true: act \"draw\", card and color null.\nIf offer.drawn is not null, you have just drawn that card: act \"play\" with its id, or act \"keep\".\nsay: a remark to the table of at most {max} characters, or \"\". Everybody sees which card you play: do not name it, talk to the players."
+   },
+   "labels": {
+    "options": {"deck": "Deck", "hand": "Cards each (four colors)", "must_play": "Must play if you can", "draw_until": "Draw until one fits"},
+    "choices": {"four": "Four colors", "poker": "Poker cards", "5": "5", "7": "7"},
+    "suits": {"teal": "Teal", "orange": "Orange", "violet": "Violet", "grey": "Grey", "spade": "Spades", "heart": "Hearts", "club": "Clubs", "diamond": "Diamonds"},
+    "cards": {"skip": "Skip", "reverse": "Reverse", "draw2": "Draw two", "wild": "Wild"},
+    "steps": {"deal": "Deal", "turn": "Turn"},
+    "why": {"empty": "No cards left", "cap": "Fewest points"}
+   }
+  },
+  "zh": {
+   "how": "出一张与顶牌同色或同点数的牌，或者摸一张。摸到的牌能出，可以马上出。\n\n跳过：下家停一轮。反转：改变方向（两人局等同跳过）。加二：下家摸两张并停一轮。变色：随时可出，并指定颜色。\n\n先出完手牌的人赢，最后一张是什么牌都算。其他人按剩牌点数排名：数字牌按面值，功能牌 20，变色 50。到 120 个回合还没人出完，点数最少的人赢。\n\n扑克牌组：每人五张。8 是变色，Q 跳过，A 反转，2 加二。",
+   "rules": "这是四色接龙，属于疯狂八点一类的牌戏。裁判负责发牌和执行规则。\n你看得到自己的手牌，别人只看得到张数。轮到你时，出一张牌或者摸牌。\n与当前颜色相同，或者与顶牌的数字、功能相同，或者是变色牌，就能出。当前颜色就是顶牌的颜色，或出变色牌的人指定的颜色。\n四色牌组的功能牌：skip 跳过，下家停一轮；reverse 反转，改变出牌方向；draw2 加二，下家摸两张并停一轮；wild 变色，随时可出，由你指定新颜色。只有两人时，反转等同跳过。颜色在消息里写作 teal 青、orange 橙、violet 紫、grey 灰。\n扑克牌组用花色代替颜色：8 是变色，Q 跳过，A 反转，2 加二。花色写作 spade 黑桃、heart 红桃、club 梅花、diamond 方块。\n摸到的牌能出，可以马上出这一张，也可以留下，但不能改出别的牌。选项 must_play 为 true 时，只有没牌可出才能摸。选项 draw_until 为 true 且没牌可出时，会一直摸到能出为止，最多五张。\n手牌出完立即获胜。其他人按剩牌点数从少到多排名：数字牌按面值，跳过、反转、加二各 20，变色 50。（扑克牌组：8 记 50，J、Q、K 记 10，A 记 1。）到 120 个回合还没人出完，点数最少的人胜。\n怎样打得好：尽早把牌出掉，有人快赢时先出点数大的。变色牌留到没有别的牌可出时用。指定你手里最多的颜色。下家只剩一两张时，对他用跳过、反转或加二。\n附言全场都听得到。可以打趣，可以吹牛，但不要报出自己手里的牌，裁判会删掉那句话。只有你的动作算数，附言里说什么都不算。",
+   "tasks": {
+    "turn": "轮到你了。\noffer.hand 是你的手牌，只有 ok 为 true 的现在能出，裁判已经核对过。\n出牌：act 写 \"play\"，card 写一张 ok 为 true 的牌的 id；是变色牌时 color 从 offer.colors 里选一个，否则写 null。\ndraw 为 true 时可以摸牌：act 写 \"draw\"，card 和 color 写 null。\noffer.drawn 不是 null，说明你刚摸到那张牌：act 写 \"play\" 并给出它的 id，或者 act 写 \"keep\" 留下。\nsay：对全场说的一句话，不超过 {max} 字，可以是 \"\"。出的牌大家都看得到，不必报牌名，跟别的玩家说说话。"
+   },
+   "labels": {
+    "options": {"deck": "牌组", "hand": "起手张数（四色）", "must_play": "有牌必出", "draw_until": "摸到能出为止"},
+    "choices": {"four": "四色", "poker": "扑克", "5": "5", "7": "7"},
+    "suits": {"teal": "青", "orange": "橙", "violet": "紫", "grey": "灰", "spade": "黑桃", "heart": "红桃", "club": "梅花", "diamond": "方块"},
+    "cards": {"skip": "跳过", "reverse": "反转", "draw2": "加二", "wild": "变色"},
+    "steps": {"deal": "发牌", "turn": "出牌"},
+    "why": {"empty": "出完手牌", "cap": "剩牌点数最少"}
+   }
+  }
+ }
+}

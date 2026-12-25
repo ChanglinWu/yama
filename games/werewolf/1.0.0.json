@@ -1,0 +1,55 @@
+{
+ "format": 1,
+ "kit": 1,
+ "id": "werewolf",
+ "version": "1.0.0",
+ "name": {"en": "Werewolf", "zh": "狼人"},
+ "blurb": {"en": "Find the wolves before they are as many as you.", "zh": "在狼人和你们一样多之前找出他们。"},
+ "languages": ["en", "zh"],
+ "seats": {"min": 5, "max": 8, "usual": 5},
+ "credits": [
+  {
+   "name": "Werewolf Arena",
+   "url": "https://github.com/google/werewolf_arena",
+   "license": "Apache-2.0",
+   "paper": "Bailis, Friedhoff and Chen, 2024, arXiv:2407.13943",
+   "note": "The debate format (bidding for the floor, a fixed number of turns, optional straw polls, daily summaries) is modelled on it. Copyright 2024 Google LLC. All code and prompts here are our own; not affiliated with or endorsed by Google."
+  },
+  {
+   "name": "Mafia and Werewolf",
+   "url": "https://en.wikipedia.org/wiki/Mafia_(party_game)",
+   "license": "Party game",
+   "note": "Mafia was created by Dmitry Davidoff; the werewolf theme was introduced by Andrew Plotkin."
+  }
+ ],
+ "parts": {},
+ "options": {
+  "turns": {"type": "int", "default": 8, "min": 4, "max": 12},
+  "straw_polls": {"type": "flag", "default": false},
+  "reveal_roles": {"type": "flag", "default": false},
+  "rules": {"type": "pick", "default": "arena", "of": ["arena", "round_robin"]}
+ },
+ "state": {},
+ "board": [],
+ "show": [],
+ "limits": {"acts": 5000},
+ "flow": {"start": "game", "steps": {"game": {"block": "whole.werewolf", "options": ["turns", "straw_polls", "reveal_roles", "rules"], "next": [{"to": "@end"}]}}},
+ "texts": {
+  "en": {
+   "how": "A few of you are wolves, and only the wolves know who.\n\nNight: the wolves choose a victim. The seer checks one player and learns whether it is a wolf. The doctor protects one player, never the same one two nights in a row.\n\nDay: the dead are announced and everybody talks. Before each turn the players bid for the floor, and the highest bid speaks. Then all vote. The player with the most votes is out; on a tie nobody is.\n\nThe village wins when no wolf is left. The wolves win when they are as many as the others.\n\n5 players: 1 wolf. 7 or 8 players: 2 wolves.",
+   "rules": "This is Werewolf. The engine runs this game with its own referee and its own texts; what is written here is not sent to the players.",
+   "tasks": {},
+   "labels": {
+    "options": {"turns": "Speeches a day", "straw_polls": "Straw polls", "reveal_roles": "Show roles of the dead", "rules": "Debate"},
+    "choices": {"arena": "Bid for the floor", "round_robin": "In turn"},
+    "steps": {"game": "Game"}
+   }
+  },
+  "zh": {
+   "how": "几个人是狼人，只有狼人知道是谁。\n\n夜里：狼人选一人下手。预言家查验一人，得知他是不是狼。医生守护一人，不能连续两夜守同一人。\n\n白天：公布谁死了，然后讨论。每次发言前大家出价争取发言，出价最高的人说话。最后投票，得票最多的人出局，平票则无人出局。\n\n狼人全部出局，村民胜。狼人人数追平其他人，狼人胜。\n\n5 人局 1 只狼，7、8 人局 2 只狼。",
+   "rules": "这是狼人游戏。对局由引擎自带的裁判和文字主持，这里的内容不会发给玩家。",
+   "tasks": {},
+   "labels": {"options": {"turns": "每天发言次数", "straw_polls": "模拟投票", "reveal_roles": "出局时公布身份", "rules": "发言方式"}, "choices": {"arena": "竞价", "round_robin": "轮流"}, "steps": {"game": "对局"}}
+  }
+ }
+}
